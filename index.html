@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="id" x-data="{ cart: 0, mobileMenu: false,}">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Viora Bracelet — Nova Wave</title>
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P7N2X83HY9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P7N2X83HY9');
+</script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="Nova_Wave_Logo.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#A4FFC4',
+        primaryDark: '#7BE8A4',
+        primaryLight: '#D8FFE7',
+        luxury: '#0F172A'
+      }
+    }
+  }
+}
+</script>
+
+  <!-- Alpine JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      font-family: 'Inter', sans-serif;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .hero-glow{
+    background: radial-gradient(
+      circle at top right,
+      rgba(164,255,196,0.35),
+      transparent 40%
+  );
+}
+
+    .card-hover{
+      transition: all .35s ease;
+    }
+
+    .card-hover:hover{
+      transform: translateY(-10px);
+    }
+
+    .gradient-text{
+      background: linear-gradient(to right,#0F172A,#A4FFC4);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+  }
+
+    .shadow-luxury{
+      box-shadow: 0 25px 50px rgba(15,23,42,0.08);
+    }
+
+    body{
+    overflow-x:hidden;
+}
+
+img{
+    max-width:100%;
+    height:auto;
+}
+
+button{
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:      '#A4FFC4',
+            primaryDark:  '#7BE8A4',
+            primaryLight: '#D8FFE7',
+            luxury:       '#0F172A'
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+ 
+ 
+  <!-- ════════════════════════════════════════════════════════════
+       BAGIAN 1: CSS — Salin ke blok <style> di index.html Anda
+       ════════════════════════════════════════════════════════════ -->
+  <style>
+    /* ── RESET DASAR (sudah ada di website Anda) ──────────────── */
+    * { font-family: 'Inter', sans-serif; }
+ 
+    .glass {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+ 
+    .gradient-text {
+      background: linear-gradient(to right, #0F172A, #A4FFC4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+ 
+    .shadow-luxury {
+      box-shadow: 0 25px 50px rgba(15,23,42,0.08);
+    }
+ 
+    /* ── KOMPONEN CHART — Tambahkan CSS baru berikut ─────────── */
+ 
+    /* Animasi batang: tumbuh dari bawah ke atas saat pertama kali muncul */
+    @keyframes barGrowUp {
+      from { transform: scaleY(0); opacity: 0; }
+      to   { transform: scaleY(1); opacity: 1; }
+    }
+ 
+    /* Transisi saat berganti view (bulanan ↔ mingguan) */
+    @keyframes chartFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes chartFadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(-10px); }
+    }
+ 
+    .nw-chart-enter { animation: chartFadeIn  0.35s ease both; }
+    .nw-chart-exit  { animation: chartFadeOut 0.22s ease both; }
+ 
+    /* Setiap batang individual */
+    .nw-bar-fill {
+      transform-origin: bottom center;
+      animation: barGrowUp 0.65s cubic-bezier(0.34, 1.15, 0.64, 1) both;
+      transition: background 0.28s ease, box-shadow 0.28s ease, filter 0.2s ease;
+    }
+ 
+    /* Label nilai di atas batang */
+    .nw-bar-value {
+      transition: color 0.2s ease, font-size 0.2s ease;
+    }
+ 
+    /* Animasi delay per batang (stagger) */
+    .nw-bar-col:nth-child(1) .nw-bar-fill { animation-delay: 0.05s; }
+    .nw-bar-col:nth-child(2) .nw-bar-fill { animation-delay: 0.12s; }
+    .nw-bar-col:nth-child(3) .nw-bar-fill { animation-delay: 0.19s; }
+    .nw-bar-col:nth-child(4) .nw-bar-fill { animation-delay: 0.26s; }
+    .nw-bar-col:nth-child(5) .nw-bar-fill { animation-delay: 0.33s; }
+ 
+    /* Hover: angkat kolom batang sedikit */
+    .nw-bar-col {
+      transition: transform 0.22s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nw-bar-col:hover { transform: translateY(-5px); }
+    .nw-bar-col:hover .nw-bar-fill { filter: brightness(0.88); }
+ 
+    /* Tooltip kustom */
+    .nw-tooltip {
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nw-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nw-tooltip.hidden-state {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+ 
+    /* Grid line horizontal */
+    .nw-grid-line {
+      border-top: 1px dashed rgba(148,163,184,0.35);
+    }
+    .nw-grid-line-base {
+      border-top: 1.5px solid rgba(148,163,184,0.55);
+    }
+ 
+    /* Badge statistik terbaik */
+    .nw-stat-best {
+      background: linear-gradient(135deg, #A4FFC4 0%, #7BE8A4 100%);
+    }
+ 
+    /* Tombol kembali */
+    .nw-btn-back {
+      transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .nw-btn-back:hover  { background: #1e293b; box-shadow: 0 8px 24px rgba(15,23,42,0.25); }
+    .nw-btn-back:active { transform: scale(0.96); }
+ 
+    /* Progress pill di header weekly */
+    .nw-month-pill {
+      background: linear-gradient(to right, #D8FFE7, #A4FFC4);
+    }
+  </style>
+</head>
+
+<body
+x-data="shop")
+class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50">
+    <nav class="glass max-w-7xl mx-auto mt-4 rounded-full px-6 lg:px-10 py-4 shadow-xl">
+      <div class="flex items-center justify-between">
+
+        <!-- LOGO -->
+        <div class="flex items-center gap-3 md:gap-4">
+
+    <div class="w-12 h-12 md:w-16 md:h-16 rounded-full overflow-hidden shadow-xl border border-slate-200">
+
+        <img
+            src="Nova Wave LOGO cropp.png"
+            class="w-full h-full object-contain">
+
+    </div>
+
+    <div>
+
+        <h1 class="font-black tracking-[0.25em] md:tracking-[0.35em] text-slate-900 text-lg md:text-2xl">
+            NOVA WAVE
+        </h1>
+
+        <p class="text-slate-500 text-[10px] sm:text-xs md:text-base leading-tight">
+    Student Company Crafting Waves of Creativity
+</p>
+    </div>
+
+</div>
+
+        <!-- MENU DESKTOP -->
+        <div class="hidden lg:flex items-center gap-10 text-sm font-medium">
+          <a href="#home" class="hover:text-primaryDark transition">Home</a>
+          <a href="#story" class="hover:text-primaryDark transition">Tentang</a>
+          <a href="#collection" class="hover:text-primaryDark transition">Viora</a>
+          <a href="#finance" class="hover:text-primaryDark transition">Finance</a>
+          <a href="#team" class="hover:text-primaryDark transition">Team</a>
+        </div>
+
+        <!-- ACTION -->
+<div class="flex items-center gap-3">
+
+  <!-- WA MOBILE -->
+  <a href="https://wa.me/62085185212663?text=Halo%20Nova%20Wave%20👋%0A%0ASaya%20tertarik%20dengan%20koleksi%20gelang%20Nova%20Wave.%0A%0AMohon%20informasi%20mengenai:%0A%0A✨%20Varian%20yang%20tersedia%0A✨%20Ketersediaan%20stok%0A✨%20Detail%20material%20produk%0A✨%20Harga%20terbaru%0A✨%20Metode%20pengambilan%0A%0ATerima%20kasih%20🙏"
+     target="_blank"
+     class="flex lg:hidden items-center justify-center w-12 h-12 rounded-full bg-primary text-white shadow-lg">
+
+      <i class="fa-brands fa-whatsapp"></i>
+    Tanya via WA
+  </a>
+
+  <!-- CART -->
+  <button
+    @click="showCart=true"
+    class="relative w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-200 transition flex items-center justify-center">
+
+      <i class="fa-solid fa-bag-shopping text-slate-800"></i>
+
+      <div
+      x-show="totalItems>0"
+      class="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">
+
+        <span x-text="totalItems"></span>
+
+      </div>
+
+  </button>
+
+  <!-- HAMBURGER -->
+  <button
+      @click="mobileMenu = !mobileMenu"
+      class="lg:hidden w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
+
+      <i class="fa-solid fa-bars"></i>
+
+  </button>
+
+  <!-- WA DESKTOP -->
+  <a href="https://wa.me/62085185212663?text=Halo%20Nova%20Wave%20👋%0A%0ASaya%20tertarik%20dengan%20koleksi%20gelang%20Nova%20Wave.%0A%0AMohon%20informasi%20mengenai:%0A%0A✨%20Varian%20yang%20tersedia%0A✨%20Ketersediaan%20stok%0A✨%20Detail%20material%20produk%0A✨%20Harga%20terbaru%0A✨%20Metode%20pengambilan%0A%0ATerima%20kasih%20🙏"
+     target="_blank"
+     class="hidden lg:flex items-center gap-2 px-6 py-3 rounded-full bg-primary hover:bg-primaryDark transition text-white font-semibold shadow-lg shadow-primary/30">
+
+      <i class="fa-brands fa-whatsapp"></i>
+      Tanya via WA
+
+  </a>
+
+</div>
+
+      </div>
+
+      <!-- MOBILE MENU -->
+      <div x-show="mobileMenu"
+           x-transition
+           class="lg:hidden pt-6 pb-2 flex flex-col gap-4 text-center">
+
+        <a href="#home" class="hover:text-primaryDark">Home</a>
+        <a href="#story" class="hover:text-primaryDark">Tentang Kami</a>
+        <a href="#collection" class="hover:text-primaryDark">Viora</a>
+        <a href="#finance" class="hover:text-primaryDark">Finance</a>
+        <a href="#team" class="hover:text-primaryDark">Team</a>
+
+        <a href="https://wa.me/62085185212663?text=Halo%20Nova%20Wave%20👋%0A%0ASaya%20tertarik%20dengan%20koleksi%20gelang%20Nova%20Wave.%0A%0AMohon%20informasi%20mengenai:%0A%0A✨%20Varian%20yang%20tersedia%0A✨%20Ketersediaan%20stok%0A✨%20Detail%20material%20produk%0A✨%20Harga%20terbaru%0A✨%20Metode%20pengambilan%0A%0ATerima%20kasih%20🙏"
+          target="_blank"
+          class="px-5 py-3 rounded-full bg-primary text-white">
+          Tanya via WA
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-glow pt-40 lg:pt-52 pb-24 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+      <!-- LEFT -->
+      <div>
+
+        <div class="inline-flex items-center gap-2 bg-primary/20 text-primaryDark px-5 py-2 rounded-full text-sm font-semibold mb-8">
+          <i class="fa-solid fa-wave-square"></i>
+          From Waste to Waves: Crafting Eco-Friendly Bracelets with Coconut Shells
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tight mb-8">
+          <span class="gradient-text">
+            Viora Bracellet:
+          </span>
+          <br>
+          Pancarkan Energimu Lewat Sentuhan Estetika Modern Alami.
+        </h1>
+
+        <p class="text-slate-600 text-lg leading-relaxed max-w-2xl mb-10">
+          Gelang eksklusif hasil karya Student Company Nova Wave.
+          Dirancang dengan material premium alam untuk melengkapi gaya kasual maupun formal anak muda masa kini.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-5">
+
+          <a href="#collection"
+            class="px-8 py-4 rounded-full bg-primary hover:bg-primaryDark transition text-white font-bold text-center shadow-2xl shadow-primary/30">
+            Beli Sekarang
+          </a>
+
+          <a href="#story"
+            class="px-8 py-4 rounded-full border border-slate-300 hover:border-primary hover:text-primaryDark transition text-center font-semibold">
+            Lihat Detail
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="relative"
+x-data="{
+current:0,
+
+products:[
+{
+image:'Astra Wave 1.jpeg',
+name:'Astra Wave'
+},
+{
+image:'Astra Wave 2.jpeg',
+name:'Astra Wave'
+},
+{
+image:'Sora Wave 1.jpeg',
+name:'Sora Wave'
+},
+{
+image:'Sora Wave 2.jpeg',
+name:'Sora Wave'
+},
+{
+image:'Sora Wave 3.jpeg',
+name:'Sora Wave'
+},
+{
+image:'Sora Wave 4.jpeg',
+name:'Sora Wave'
+},
+{
+image:'Lyra Wave 1.jpeg',
+name:'Lyra Wave'
+},
+{
+image:'Lyra Wave 2.jpeg',
+name:'Lyra Wave'
+},
+{
+image:'Lyra Wave 3.jpeg',
+name:'Lyra Wave'
+},
+{
+image:'Lyra Wave 4.jpeg',
+name:'Lyra Wave'
+},
+{
+image:'Kala Wave 1.jpeg',
+name:'Kala Wave'
+},
+{
+image:'Kala Wave 2.jpeg',
+name:'Kala Wave'
+},
+{
+image:'Kala Wave 3.jpeg',
+name:'Kala Wave'
+}
+],
+
+init(){
+setInterval(()=>{
+this.current=(this.current+1)%this.products.length
+},4000)
+}
+}">
+
+    <!-- Glow -->
+    <div class="absolute inset-0 bg-primary/30 blur-3xl rounded-full"></div>
+
+    <!-- Gambar -->
+    <img
+        :src="products[current].image"
+        class="relative z-10 w-full h-[350px] md:h-[500px] lg:h-[650px] object-cover rounded-[40px] shadow-luxury duration-500">
+
+    <!-- Nama Produk -->
+    <div class="absolute bottom-6 left-6 z-20 glass rounded-3xl px-6 py-5">
+
+        <p class="text-sm text-slate-500 mb-1">
+            Viora Bracelet Collection
+        </p>
+
+        <h3
+            x-text="products[current].name"
+            class="font-bold text-xl">
+        </h3>
+
+    </div>
+
+    <!-- Tombol kiri -->
+    <button
+        @click="current=(current-1+products.length)%products.length"
+        class="absolute z-20 left-5 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 rounded-full bg-white shadow-xl hover:scale-110 duration-300">
+
+        <i class="fa-solid fa-chevron-left"></i>
+
+    </button>
+
+    <!-- Tombol kanan -->
+    <button
+        @click="current=(current+1)%products.length"
+        class="absolute z-20 right-5 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white shadow-xl hover:scale-110 duration-300">
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+    </button>
+
+</div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="py-20 md:py-28 px-6 md:px-10 bg-white">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-20">
+        <p class="text-primaryDark font-bold tracking-[0.3em] uppercase mb-4">
+          Tentang Nova Wave
+        </p>
+
+        <h2 class="text-4xl lg:text-6xl font-black mb-6">
+          Apa Itu Nova Wave?
+        </h2>
+
+        <p class="text-slate-600 max-w-3xl mx-auto text-lg">
+         NOVA berasal dari kata novus yang berarti baru, melambangkan ide segar dan inovasi.
+WAVE berarti  gelombang, yang merepresentasikan pergerakan perubahan berkelanjutan.
+
+
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+        <!-- LEFT -->
+        <div>
+          <h3 class="text-3xl font-black mb-6">
+            VISI & MISI
+          </h3>
+
+          <p class="text-slate-600 leading-relaxed mb-6 text-lg">
+            Menjadikan NOVA WAVE COMPANY sebagai perusahaan pelopor SMAN 24 
+            yang inovatif dan berkelanjutan dalam menciptakan produk ramah lingkungan 
+            berbasis pemanfaatan limbah lokal, serta menumbuhkan kepedulian terhadap lingkungan 
+            melalui inovasi generasi muda. <b>Yaitu, dengan:</b>
+          </p>
+          <p class="text-slate-600 leading-relaxed text-lg">
+            <b>1. Inovasi & Pengolahan Limbah:</b>
+            <br> 
+            Mengolah limbah batok kelapa menjadi produk eco-fashion fungsional bernilai jual tinggi melalui konsep upcycling dan circular economy.
+            <br><br>
+            <b>2. Solusi Lingkungan Praktis:</b>
+            <br>
+            Menciptakan aksesori ramah lingkungan yang aman, estetik, dan menjadi solusi nyata untuk mengurangi polusi udara.
+            <br><br>
+            <b>3. Pemberdayaan Generasi Muda:</b>
+            <br>
+            Membangun wadah kewirausahaan yang kreatif, kolaboratif, dan siap bersaing bagi generasi muda.
+          </p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <div class="card-hover bg-slate-50 rounded-[30px] p-8 border border-slate-100 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl mb-6">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+
+            <h4 class="font-bold text-xl mb-3">
+              Natural Material
+            </h4>
+
+            <p class="text-slate-600">
+              Memadukan keindahan material alam premium untuk tampilan yang elegan dan berkelas.
+            </p>
+          </div>
+
+          <div class="card-hover bg-slate-50 rounded-[30px] p-8 border border-slate-100 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl mb-6">
+              <i class="fa-solid fa-earth-asia"></i>
+            </div>
+
+            <h4 class="font-bold text-xl mb-3">
+              Adjustable Fit
+            </h4>
+
+            <p class="text-slate-600">
+              Desain tali praktis yang fleksibel dan pas untuk berbagai ukuran pergelangan tangan.
+            </p>
+          </div>
+
+          <div class="card-hover bg-slate-50 rounded-[30px] p-8 border border-slate-100 shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl mb-6">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <h4 class="font-bold text-xl mb-3">
+              Hand-Braided
+            </h4>
+
+            <p class="text-slate-600">
+              Dibuat eksklusif dengan jalinan tangan yang teliti, kuat, dan penuh cerita.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection" class="py-20 md:py-28 px-6 md:px-10 bg-slate-50">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-20">
+        <p class="text-primaryDark font-bold tracking-[0.3em] uppercase mb-4">
+          Collection
+        </p>
+
+        <h2 class="text-4xl lg:text-6xl font-black mb-6">
+          Pilih Varian Viora Kamu
+        </h2>
+
+        <p class="text-slate-600 text-lg max-w-2xl mx-auto">
+          Koleksi eksklusif dengan karakter berbeda untuk setiap gaya modern.
+        </p>
+
+    <br>
+        <p>
+            <p class="text-slate-600 max-w-4xl mx-auto">
+⚠️ Setiap varian diproduksi dalam jumlah terbatas. Mohon konfirmasi ketersediaan Viora melalui WhatsApp sebelum melakukan pemesanan.
+</p>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- CARD 1 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+     <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Kala Wave 1.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Badge -->
+        <div class="absolute top-5 left-5">
+            <span class="bg-[#A4FFC4] text-slate-900 px-4 py-2 rounded-full text-xs font-bold">
+                BEST SELLER
+            </span>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Kala Wave 1
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang bernuansa cokelat hangat dengan liontin pita yang manis.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Kala Wave 1',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Kala Wave 1',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- CARD 2 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Lyra Wave 1.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Badge -->
+        <div class="absolute top-5 left-5">
+            <span class="bg-[#A4FFC4] text-slate-900 px-4 py-2 rounded-full text-xs font-bold">
+                BEST SELLER
+            </span>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Lyra Wave 1
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang tali serut praktis dengan warna biru toska cerah dan aksen hati yang manis.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Lyra Wave 1',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Lyra Wave 1',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+        <!-- CARD 3 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Sora Wave 3.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Badge -->
+        <div class="absolute top-5 left-5">
+            <span class="bg-[#A4FFC4] text-slate-900 px-4 py-2 rounded-full text-xs font-bold">
+                BEST SELLER
+            </span>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Sora Wave 3
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang material alam bernuansa bumi dengan kombinasi warna warni yang estetik.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Sora Wave 3',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Sora Wave 3',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Lyra Wave 4.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Badge -->
+        <div class="absolute top-5 left-5">
+            <span class="bg-[#A4FFC4] text-slate-900 px-4 py-2 rounded-full text-xs font-bold">
+                GOOD CHOICE
+            </span>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Lyra Wave 4
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang tali serut praktis dengan paduan manik hitam-hijau dan detail manik biru laut.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Lyra Wave 4',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Lyra Wave 4',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Sora Wave 4.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Badge -->
+        <div class="absolute top-5 left-5">
+            <span class="bg-[#A4FFC4] text-slate-900 px-4 py-2 rounded-full text-xs font-bold">
+                GOOD CHOICE
+            </span>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Sora Wave 4
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang material alam dengan dominasi warna tanah dan batuan pantai yang kokoh.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Sora Wave 4',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Sora Wave 4',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+        <!-- CARD 4 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Astra Wave 1.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Astra Wave 1
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang material alam dengan detail kristal transparan dan aksen bintang perak.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+            @click="addToCart('Astra Wave 1',25000)"
+            class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+            + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Astra Wave 1',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- CARD 2 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Astra Wave 2.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Astra Wave 2
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang material alam dengan detail kristal transparan dan sentuhan biru segar.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Astra Wave 2',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Astra Wave 2',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+        <!-- CARD 3 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Sora Wave 1.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Sora Wave 1
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang material alam dengan perpaduan warna biru langit dan hijau laut yang tenang.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Sora Wave 1',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Sora Wave 1',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+        <!-- CARD 4 -->
+        <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Sora Wave 2.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Sora Wave 2
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang material alam dengan kombinasi warna pasir pantai dan toska yang hangat.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Sora Wave 2',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Sora Wave 2',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+                <!-- CARD 8 -->
+                 <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Lyra Wave 2.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Lyra Wave 2
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang tali serut praktis dengan dominasi warna hitam solid yang tegas dan elegan.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Lyra Wave 2',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Lyra Wave 2',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+            <!-- CARD 9 -->
+            <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Lyra Wave 3.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Lyra Wave 3
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang tali serut praktis dengan kombinasi warna hijau sage dan hitam yang estetik.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Lyra Wave 3',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Lyra Wave 3',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+            <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Kala Wave 2.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Kala Wave 2
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang bernuansa biru-toska segar dengan liontin daun perak.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Kala Wave 2',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Kala Wave 2',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+            <div class="group bg-white rounded-[35px] overflow-hidden shadow-xl border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <!-- IMAGE -->
+    <div class="relative overflow-hidden">
+
+        <img src="Kala Wave 3.jpeg"
+             class="w-full h-72 object-cover group-hover:scale-105 duration-500">
+
+        <!-- Wishlist -->
+        <button class="absolute top-5 right-5 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-red-50">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="p-7">
+
+        <div class="flex items-center gap-1 mb-3 text-yellow-400">
+
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+
+            <span class="text-slate-500 text-sm ml-2">
+                (4.9)
+            </span>
+
+        </div>
+
+        <h3 class="text-2xl font-black mb-2">
+            Kala Wave 3
+        </h3>
+
+        <p class="text-slate-500 mb-6 leading-relaxed">
+            Gelang bernuansa hitam solid eksklusif dengan detail manik perak.
+        </p>
+
+        <!-- Harga -->
+        <div class="flex items-center gap-3 mb-7">
+
+            <span class="text-3xl font-black">
+                Rp25.000
+            </span>
+
+            <span class="text-slate-400 line-through">
+                Rp30.000
+            </span>
+
+        </div>
+
+        <!-- Button -->
+        <div class="flex gap-3">
+
+            <button
+                @click="addToCart('Kala Wave 3',25000)"
+                class="flex-1 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 duration-300">
+
+                + Keranjang
+
+            </button>
+
+            <button
+@click="
+addToCart('Kala Wave 3',25000);
+showCart=true;
+"
+class="flex-1 py-4 rounded-full bg-[#A4FFC4] text-slate-900 font-bold text-center hover:bg-[#8EF0B2] duration-300">
+
+Pesan
+
+</button>
+
+        </div>
+
+    </div>
+
+</div>
+      </div>
+    </div>
+  </section>
+
+ <!-- FINANCE SECTION WITH INTERACTIVE DRILL-DOWN CHART -->
+<section id="finance" class="py-20 md:py-28 px-6 md:px-10 bg-white">
+    <div class="max-w-7xl mx-auto" x-data="financeChart()">
+ 
+      <!-- ── HEADER SECTION ─────────────────────────────────── -->
+      <div class="text-center mb-16">
+ 
+        <div class="inline-flex items-center gap-2 bg-primary/20 text-primaryDark px-5 py-2 rounded-full text-sm font-semibold mb-6">
+          <i class="fa-solid fa-chart-line"></i>
+          Finance Dashboard
+        </div>
+ 
+        <h2 class="text-4xl lg:text-6xl font-black mb-6">
+          <span class="gradient-text">Kinerja Saham</span>
+        </h2>
+ 
+        <p class="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
+          Pantau pertumbuhan nilai saham Nova Wave selama 5 bulan terakhir.
+          Klik setiap batang bulan untuk melihat rincian per minggu.
+        </p>
+ 
+      </div>
+ 
+      <!-- ── KARTU STATISTIK RINGKASAN ──────────────────────── -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-12">
+ 
+        <!-- Total Kumulatif -->
+        <div class="rounded-[28px] p-6 md:p-8 bg-slate-50 border border-slate-100 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-primary flex items-center justify-center text-sm">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Kumulatif</p>
+          </div>
+          <p class="text-3xl md:text-4xl font-black gradient-text">+78.2%</p>
+          <p class="text-slate-400 text-sm mt-1">dalam 5 bulan terakhir</p>
+        </div>
+ 
+        <!-- Bulan Terbaik -->
+        <div class="rounded-[28px] p-6 md:p-8 nw-stat-best border border-primary/40 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-white/60 text-slate-900 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-widest">Bulan Terbaik</p>
+          </div>
+          <p class="text-3xl md:text-4xl font-black text-slate-900">+22.1%</p>
+          <p class="text-slate-600 text-sm mt-1">Juni 2025 · Minggu 1: +6.2%</p>
+        </div>
+ 
+        <!-- Rata-rata per Bulan -->
+        <div class="rounded-[28px] p-6 md:p-8 bg-slate-50 border border-slate-100 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-primary text-slate-900 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-wave-square"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Rata-rata / Bulan</p>
+          </div>
+          <p class="text-3xl md:text-4xl font-black text-slate-900">+15.6%</p>
+          <p class="text-slate-400 text-sm mt-1">rata-rata pertumbuhan</p>
+        </div>
+ 
+      </div>
+ 
+      <!-- ── CHART CARD ──────────────────────────────────────── -->
+      <div class="bg-white rounded-[40px] border border-slate-100 shadow-luxury p-6 md:p-10 relative overflow-hidden">
+ 
+        <!-- Dekorasi glow background -->
+        <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-primaryLight/30 rounded-full blur-3xl pointer-events-none"></div>
+ 
+        <!-- HEADER CHART CARD -->
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-2">
+ 
+          <div class="flex-1">
+ 
+            <!-- Breadcrumb navigasi level -->
+            <div class="flex items-center gap-2 text-xs text-slate-400 mb-2 font-medium">
+              <button
+                x-show="level === 'weekly'"
+                @click="goBack()"
+                class="hover:text-primaryDark transition"
+                x-transition>
+                Bulanan
+              </button>
+              <i x-show="level === 'weekly'" class="fa-solid fa-chevron-right text-[10px]" x-transition></i>
+              <span x-text="level === 'weekly' ? monthlyData[selectedMonth].label : 'Bulanan'"></span>
+            </div>
+ 
+            <h3 class="text-xl md:text-2xl font-black text-slate-900" x-text="chartTitle"></h3>
+            <p class="text-slate-500 text-sm mt-1" x-text="chartSubtitle"></p>
+ 
+            <!-- Pill info total bulan yang dipilih (muncul di weekly view) -->
+            <div
+              x-show="level === 'weekly'"
+              x-transition
+              class="inline-flex items-center gap-2 mt-3 nw-month-pill rounded-full px-4 py-1.5">
+              <i class="fa-solid fa-calendar-check text-xs text-slate-700"></i>
+              <span
+                class="text-xs font-bold text-slate-700"
+                x-text="selectedMonth !== null ? 'Total ' + monthlyData[selectedMonth].label + ': +' + monthlyData[selectedMonth].value.toFixed(1) + '%' : ''">
+              </span>
+            </div>
+ 
+          </div>
+ 
+          <!-- Tombol Kembali ke Bulanan -->
+          <button
+            x-show="level === 'weekly'"
+            x-transition
+            @click="goBack()"
+            class="nw-btn-back flex items-center gap-2 px-5 py-3 rounded-full bg-slate-900 text-white text-sm font-bold shadow-lg flex-shrink-0 self-start">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            Kembali ke Bulanan
+          </button>
+ 
+        </div>
+ 
+        <!-- Hint klik (muncul hanya di monthly view) -->
+        <div
+          x-show="level === 'monthly'"
+          x-transition
+          class="relative z-10 flex items-center gap-2 text-slate-400 text-sm mt-3 mb-6">
+          <i class="fa-regular fa-hand-pointer text-primaryDark"></i>
+          <span>Klik batang bulan untuk melihat rincian 4 minggu</span>
+        </div>
+ 
+        <div x-show="level === 'weekly'" class="mb-6 mt-3"></div>
+ 
+        <!-- ── AREA CHART UTAMA ──────────────────────────────── -->
+        <div class="relative z-10">
+ 
+          <!--
+            Struktur layout chart:
+            [Y-labels (52px)] [Area batang (flex)]
+            Tinggi area = 300px (desktop) / 220px (mobile)
+          -->
+          <div
+            class="relative"
+            style="height: 300px;"
+            x-ref="chartArea">
+ 
+            <!-- GRID LINES (horizontal, diposisikan dari bawah) -->
+            <div class="absolute inset-0 pointer-events-none" style="padding-left: 56px;">
+              <div class="relative h-full">
+ 
+                <!-- Grid line 100% (paling atas = maxValue) -->
+                <div class="absolute left-0 right-0 nw-grid-line" style="bottom: 100%;">
+                  <span
+                    class="absolute text-xs text-slate-400 font-semibold"
+                    style="left: -54px; width: 50px; text-align: right; top: 50%; transform: translateY(-50%);"
+                    x-text="yLabel(100)">
+                  </span>
+                </div>
+ 
+                <!-- Grid line 75% -->
+                <div class="absolute left-0 right-0 nw-grid-line" style="bottom: 75%;">
+                  <span
+                    class="absolute text-xs text-slate-400 font-semibold"
+                    style="left: -54px; width: 50px; text-align: right; top: 50%; transform: translateY(-50%);"
+                    x-text="yLabel(75)">
+                  </span>
+                </div>
+ 
+                <!-- Grid line 50% -->
+                <div class="absolute left-0 right-0 nw-grid-line" style="bottom: 50%;">
+                  <span
+                    class="absolute text-xs text-slate-400 font-semibold"
+                    style="left: -54px; width: 50px; text-align: right; top: 50%; transform: translateY(-50%);"
+                    x-text="yLabel(50)">
+                  </span>
+                </div>
+ 
+                <!-- Grid line 25% -->
+                <div class="absolute left-0 right-0 nw-grid-line" style="bottom: 25%;">
+                  <span
+                    class="absolute text-xs text-slate-400 font-semibold"
+                    style="left: -54px; width: 50px; text-align: right; top: 50%; transform: translateY(-50%);"
+                    x-text="yLabel(25)">
+                  </span>
+                </div>
+ 
+                <!-- Baseline (0%) -->
+                <div class="absolute left-0 right-0 nw-grid-line-base" style="bottom: 0%;">
+                  <span
+                    class="absolute text-xs text-slate-400 font-semibold"
+                    style="left: -54px; width: 50px; text-align: right; top: 50%; transform: translateY(-50%);">
+                    0%
+                  </span>
+                </div>
+ 
+              </div>
+            </div>
+ 
+            <!-- KOLOM BATANG (dikelola Alpine x-for) -->
+            <div
+              :class="animClass"
+              class="absolute inset-0 flex gap-2 md:gap-4"
+              style="padding-left: 56px;"
+            >
+              <template x-for="(item, idx) in currentData" :key="'bar-' + level + '-' + idx">
+ 
+                <div
+                  class="nw-bar-col relative flex-1 h-full select-none"
+                  @click="drillDown(idx)"
+                  @mousemove="showTooltip($event, item, idx)"
+                  @mouseleave="hideTooltip()"
+                >
+                  <!-- LABEL NILAI di atas batang (absolute dari bawah) -->
+                  <div
+                    class="nw-bar-value absolute left-0 right-0 text-center font-black pointer-events-none"
+                    style="font-size: 11px; line-height: 1;"
+                    :style="`bottom: calc(${barHeightPct(item.value)}% + 9px); color: ${hoveredIdx === idx ? '#0F172A' : '#94a3b8'}`"
+                    x-text="'+' + item.value.toFixed(1) + '%'"
+                  ></div>
+ 
+                  <!-- BATANG ITU SENDIRI (tumbuh dari bawah) -->
+                  <div
+                    class="nw-bar-fill absolute left-0 right-0 bottom-0"
+                    style="border-radius: 10px 10px 0 0;"
+                    :style="barStyle(item.value, idx)"
+                  >
+                    <!-- Shine overlay di bagian atas batang -->
+                    <div
+                      class="absolute top-0 left-0 right-0 rounded-t-[10px]"
+                      style="height: 28%; background: linear-gradient(to bottom, rgba(255,255,255,0.18), transparent);"
+                    ></div>
+                  </div>
+ 
+                  <!-- Ikon drill-down (monthly view, muncul saat hover) -->
+                  <div
+                    x-show="level === 'monthly'"
+                    class="absolute left-0 right-0 bottom-0 flex justify-center pb-1 pointer-events-none"
+                    :style="`opacity: ${hoveredIdx === idx ? 1 : 0}; transition: opacity 0.2s`">
+                    <div class="w-5 h-5 rounded-full bg-primary/80 flex items-center justify-center">
+                      <i class="fa-solid fa-magnifying-glass-chart text-slate-900" style="font-size: 8px;"></i>
+                    </div>
+                  </div>
+ 
+                </div>
+ 
+              </template>
+            </div>
+ 
+          </div>
+ 
+          <!-- LABEL SUMBU X (di bawah area chart) -->
+          <div class="flex gap-2 md:gap-4 mt-3" style="padding-left: 56px;">
+            <template x-for="(item, idx) in currentData" :key="'xl-' + level + '-' + idx">
+              <div class="flex-1 text-center">
+                <div
+                  class="text-xs font-semibold truncate px-1 transition-colors duration-200"
+                  :style="`color: ${hoveredIdx === idx ? '#0F172A' : '#64748b'}`"
+                  x-text="item.label"
+                ></div>
+                <!-- Chevron drill-down (monthly, saat hover) -->
+                <div
+                  x-show="level === 'monthly'"
+                  class="text-primaryDark text-xs mt-1 transition-opacity duration-200"
+                  :style="`opacity: ${hoveredIdx === idx ? 1 : 0}`"
+                >
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+            </template>
+          </div>
+ 
+        </div>
+        <!-- ── AKHIR AREA CHART ─────────────────────────────── -->
+ 
+        <!-- Legend / Keterangan warna (bawah card) -->
+        <div class="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 mt-8 pt-6 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full" style="background: linear-gradient(to top, #A4FFC4, #0F172A);"></div>
+            <span class="text-xs text-slate-400 font-medium">Pertumbuhan Tertinggi</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-primary"></div>
+            <span class="text-xs text-slate-400 font-medium">Pertumbuhan Tinggi</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-primaryLight"></div>
+            <span class="text-xs text-slate-400 font-medium">Pertumbuhan Sedang</span>
+          </div>
+          <div class="ml-auto text-xs text-slate-300 hidden md:block">
+            Data: Mar – Jul 2025
+          </div>
+        </div>
+ 
+      </div>
+      <!-- ── AKHIR CHART CARD ─────────────────────────────────── -->
+ 
+ 
+      <!-- ── TOOLTIP INTERAKTIF (fixed, mengikuti kursor) ────── -->
+      <div
+        class="nw-tooltip fixed z-[9999]"
+        :class="tooltip.visible ? 'visible' : 'hidden-state'"
+        :style="`left: ${tooltip.x}px; top: ${tooltip.y}px; opacity: ${tooltip.visible ? 1 : 0};`"
+      >
+        <div class="glass rounded-2xl shadow-2xl overflow-hidden min-w-[175px]"
+             style="border: 1px solid rgba(164,255,196,0.35);">
+ 
+          <!-- Header tooltip -->
+          <div class="px-5 pt-4 pb-3 border-b border-slate-100/80">
+            <div class="flex items-center gap-2 mb-0.5">
+              <div class="w-2 h-2 rounded-full bg-primaryDark flex-shrink-0"></div>
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider" x-text="tooltip.label"></p>
+            </div>
+            <p class="text-2xl font-black text-slate-900 mt-1" x-text="'+' + tooltip.value.toFixed(2) + '%'"></p>
+          </div>
+ 
+          <!-- Body tooltip -->
+          <div class="px-5 py-3">
+            <p class="text-xs text-slate-500 leading-relaxed" x-text="tooltip.desc"></p>
+            <p
+              x-show="level === 'monthly'"
+              class="text-xs font-semibold text-primaryDark mt-2 flex items-center gap-1">
+              <i class="fa-solid fa-circle-info text-[10px]"></i>
+              Klik untuk rincian minggu
+            </p>
+          </div>
+ 
+        </div>
+      </div>
+      <!-- ── AKHIR TOOLTIP ──────────────────────────────────────── -->
+ 
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="py-20 md:py-28 px-6 md:px-10 bg-white">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-20">
+
+        <p class="text-primaryDark font-bold tracking-[0.3em] uppercase mb-4">
+          Our Team
+        </p>
+
+        <h2 class="text-4xl lg:text-6xl font-black mb-6">
+          Tim Kreatif Belakang Layar
+        </h2>
+
+        <p class="text-slate-600 text-lg max-w-2xl mx-auto">
+          Student Company Nova Wave dibangun oleh generasi muda kreatif dengan semangat inovasi dan kolaborasi.
+        </p>
+
+      </div>
+
+        <!-- MEMBER -->
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 14.56.46.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        President Director 
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Dzikra Meilani Putri
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+    
+    <img src="WhatsApp Image 2026-05-29 at 14.57.51.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        CORPORATE
+        Secretary 
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Sentania Kristin siahaan
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 14.58.51.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        Director Production 
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Rana Athaya
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 14.59.19.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        Director of Marketing
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Fathan Fathahillah Alhudri
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 15.00.09.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        Director of Sales
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Lisma Fatima Tuzzahra
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 15.00.47.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        Director of PR
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Keysannia Jasmine Mecca
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 15.02.09.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        Director of Finance
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        M. Rai Ardana
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="WhatsApp Image 2026-05-29 at 15.48.05.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        Director of HRD
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Qalesya Haziqah El Hayat
+    </p>
+
+</div>
+
+  <div class="bg-white rounded-[30px] shadow-xl p-8 text-center border border-slate-100 hover:-translate-y-2 duration-300">
+
+    <img src="Allen.jpeg"
+         class="w-36 h-36 rounded-full object-cover mx-auto mb-6">
+
+    <h3 class="font-black text-2xl mb-2">
+        WEBSITE DEVELOPER
+    </h3>
+
+    <p class="text-primaryDark font-medium leading-relaxed">
+        Alan
+    </p>
+
+</div>
+
+</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-[#07111B]" text-white pt-24 pb-10 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+      <div class="grid lg:grid-cols-3 gap-16 mb-16">
+
+        <!-- BRAND -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+
+            <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center font-black">
+                <img src="Nova_Wave_LOGO__White.png" alt="Logo" class="w-14 h-14 rounded-full bg-primary flex items-center justify-center font-black">
+            </div>
+
+            <div>
+                <h3 class="font-black tracking-[0.35em] text-[#A4FFC4] text-lg">
+                    NOVA WAVE
+                </h3>
+            </div>
+
+          </div>
+
+          <p class="text-slate-200 leading-8 text-[15px]">
+            Student Company  asal Indonesia dari SMAN 24 BANDUNG. dengan semangat inovasi, kreativitas, dan desain premium dari bahan eco-friendly yang mendukung kesehatan bumi.
+          </p>
+        </div>
+
+        <!-- CONTACT -->
+        <div>
+            <div class="mb-6">
+            <div class="w-12 h-0 bg-[#A4FFC4] rounded-full mb-3"></div>
+
+            <h3 class="font-black text-2xl text-white">
+                Kontak
+            </h3>
+            </div>  
+
+          <div class="space-y-4 text-slate-300">
+
+            <div class="flex items-start gap-4">
+              <i class="fa-solid fa-location-dot text-primary mt-1"></i>
+
+              <p>
+                Jl. A.H. Nasution No. 27, Pasir Endah, Kec. Ujung Berung, Kota Bandung, Jawa Barat 40619, Indonesia
+              </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <i class="fa-solid fa-envelope text-primary"></i>
+
+              <p>
+                scnovawave@gmail.com
+              </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <i class="fa-solid fa-phone text-primary"></i>
+
+              <p>
+                +62 851-8521-2663
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SOCIAL -->
+        <div>
+          <div class="mb-6">
+  <div class="w-12 h-0 bg-[#A4FFC4] rounded-full mb-3"></div>
+
+  <h3 class="font-black text-2xl text-white">
+    Follow Us
+  </h3>
+</div>
+
+          <div class="flex gap-4">
+
+            <a href="https://www.instagram.com/novawave.sc/"
+               class="w-14 h-14 rounded-full bg-white/10 hover:bg-primary transition flex items-center justify-center text-xl">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@novawave.sc"
+               class="w-14 h-14 rounded-full bg-white/10 hover:bg-primary transition flex items-center justify-center text-xl">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+            <a href="https://wa.me/62085185212663"
+               class="w-14 h-14 rounded-full bg-white/10 hover:bg-primary transition flex items-center justify-center text-xl">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-12 pt-8">
+
+  <div class="flex flex-col items-center text-center gap-5">
+
+    <p class="text-slate-400 text-sm md:text-base">
+      © 2026 Nova Wave. All Rights Reserved.
+      <span class="hidden md:inline">•</span>
+      Web Crafted by Alen
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+
+      <a href="privacy.html"
+         class="text-slate-400 hover:text-[#A4FFC4] transition duration-300">
+        Privacy Policy
+      </a>
+
+      <span class="text-slate-600 hidden md:block">•</span>
+
+      <a href="terms.html"
+         class="text-slate-400 hover:text-[#A4FFC4] transition duration-300">
+        Terms & Conditions
+      </a>
+
+      <span class="text-slate-600 hidden md:block">•</span>
+
+      <a href="support.html"
+         class="text-slate-400 hover:text-[#A4FFC4] transition duration-300">
+        Support Center
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+  </footer>
+
+<script>
+function shop(){
+
+return{
+checkoutApiUrl: 'novawave-checkout-server-production.up.railway.app',
+
+showCart:false,
+
+cartItems:[],
+
+showOrderModal:false,
+pickupMethod:'',
+
+customerName:'',
+
+homeAddress:'',
+schoolClass:'',
+
+addToCart(product,price){
+
+let existing=this.cartItems.find(item=>item.name===product);
+
+if(existing){
+
+existing.qty++;
+
+}else{
+
+this.cartItems.push({
+name:product,
+price:price,
+qty:1
+});
+
+}
+
+this.saveCart();
+
+},
+
+buyNow(product,price){
+
+this.addToCart(product,price);
+
+this.showCart=true;
+
+},
+
+increase(index){
+
+this.cartItems[index].qty++;
+this.saveCart();
+
+},
+
+decrease(index){
+
+if(this.cartItems[index].qty>1){
+
+this.cartItems[index].qty--;
+
+}else{
+
+this.cartItems.splice(index,1);
+
+}
+
+this.saveCart();
+
+},
+
+removeItem(index){
+
+this.cartItems.splice(index,1);
+this.saveCart();
+
+},
+
+clearCart(){
+
+this.cartItems=[];
+
+localStorage.removeItem("viora-cart");
+
+},
+
+get totalItems(){
+
+return this.cartItems.reduce((a,b)=>a+b.qty,0);
+
+},
+
+get totalPrice(){
+
+return this.cartItems.reduce(
+(sum,item)=>sum+(item.price*item.qty),
+0
+);
+
+},
+
+saveCart(){
+
+localStorage.setItem(
+"viora-cart",
+JSON.stringify(this.cartItems)
+);
+
+},
+
+init(){
+
+let data=localStorage.getItem("viora-cart");
+
+if(data){
+
+this.cartItems=JSON.parse(data);
+
+}
+
+},
+
+checkoutWA(){
+
+this.showOrderModal=true;
+
+},
+
+sendOrder(){
+
+if(this.customerName==''){
+
+alert("Masukkan nama lengkap");
+
+return;
+
+}
+
+if(
+(this.pickupMethod=="Rumah" && this.homeAddress=='') ||
+(this.pickupMethod=="Sekolah" && this.schoolClass=='')
+){
+
+alert(
+this.pickupMethod=='Rumah'
+?
+"Masukkan alamat rumah"
+:
+"Masukkan kelas"
+);
+
+return;
+
+}
+
+let text=`Halo Nova Wave 👋
+
+Saya ingin memesan produk berikut:
+
+━━━━━━━━━━━━━━
+🛍️ PRODUK
+`;
+
+this.cartItems.forEach((item,index)=>{
+
+text+=`
+${index+1}. ${item.name}
+Jumlah : ${item.qty}
+Harga : Rp${item.price.toLocaleString()}
+Subtotal : Rp${(item.price*item.qty).toLocaleString()}
+
+`;
+
+});
+
+text+=`━━━━━━━━━━━━━━
+
+💰 TOTAL
+Rp${this.totalPrice.toLocaleString()}
+
+🚚 METODE PENGAMBILAN
+${this.pickupMethod=="Rumah" ? "Ambil di Rumah" : "Ambil di Sekolah"}
+
+👤 NAMA PEMBELI
+${this.customerName}
+
+${this.pickupMethod=="Rumah" ? "📍 ALAMAT" : "🏫 KELAS"}
+${this.pickupMethod=="Rumah"
+? this.homeAddress
+: this.schoolClass}
+
+Terima kasih 🙏`;
+
+window.open(
+`https://wa.me/62085185212663?text=${encodeURIComponent(text)}`,
+'_blank'
+);
+
+// tutup modal
+this.showOrderModal=false;
+
+// kosongkan keranjang
+this.cartItems=[];
+
+// hapus localStorage
+localStorage.removeItem("viora-cart");
+
+// nama tetap disimpan
+
+// alamat dan kelas kosong setelah checkout
+this.homeAddress='';
+this.schoolClass='';
+
+// reset metode pengambilan
+this.pickupMethod='';
+
+},
+
+}
+
+}
+
+</script>
+<div
+x-show="showCart"
+x-transition
+class="fixed inset-0 bg-black/40 z-[100] flex justify-end">
+
+<div
+@click.away="showCart=false"
+class="w-full md:w-[450px] h-screen bg-white p-8 overflow-y-auto">
+
+<div class="flex justify-between items-center mb-8">
+
+<h2 class="text-3xl font-black">
+Keranjang Belanja
+</h2>
+
+<button
+@click="showCart=false">
+
+<i class="fa-solid fa-xmark text-2xl"></i>
+
+</button>
+
+</div>
+
+
+<template
+x-for="(item,index) in cartItems">
+
+<div class="border-b pb-6 mb-6">
+
+<h3
+class="font-bold text-xl"
+x-text="item.name">
+</h3>
+
+<p class="text-slate-500">
+
+Rp<span x-text="item.price.toLocaleString()"></span>
+
+</p>
+
+<div class="flex items-center gap-4 mt-4">
+
+<button
+@click="decrease(index)"
+class="w-10 h-10 rounded-full bg-slate-100">
+
+-
+
+</button>
+
+<span
+x-text="item.qty">
+</span>
+
+<button
+@click="increase(index)"
+class="w-10 h-10 rounded-full bg-slate-100">
+
++
+
+</button>
+
+<button
+@click="removeItem(index)"
+class="ml-auto text-red-500">
+
+Hapus
+
+</button>
+
+</div>
+
+</div>
+
+</template>
+
+
+<div class="mt-10">
+
+<h3 class="font-black text-2xl">
+
+Total :
+
+Rp<span
+x-text="totalPrice.toLocaleString()">
+</span>
+
+</h3>
+
+<div class="space-y-4 mt-6">
+
+<button
+@click="checkoutWA()"
+class="w-full py-4 rounded-full bg-[#A4FFC4] font-bold">
+
+Pesan Sekarang
+
+</button>
+
+<button
+@click="clearCart()"
+class="w-full py-4 rounded-full bg-slate-900 text-white">
+
+Kosongkan Keranjang
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ORDER MODAL -->
+<div
+x-show="showOrderModal"
+x-transition
+class="fixed inset-0 bg-black/50 z-[999] flex items-center justify-center p-5">
+
+<div
+@click.away="showOrderModal=false"
+class="bg-white w-full max-w-lg rounded-[35px] p-8">
+
+<h2 class="text-3xl font-black mb-6">
+Metode Pengambilan
+</h2>
+
+<div class="flex gap-4 mb-6">
+
+<button
+@click="pickupMethod='Rumah'"
+:class="
+pickupMethod=='Rumah'
+? 'bg-slate-900 text-white'
+: 'bg-[#A4FFC4] text-slate-900'
+"
+class="flex-1 py-4 rounded-full font-bold duration-300 shadow-lg">
+
+Ambil di Rumah
+
+</button>
+
+<button
+@click="pickupMethod='Sekolah'"
+:class="
+pickupMethod=='Sekolah'
+? 'bg-slate-900 text-white'
+: 'bg-[#A4FFC4] text-slate-900'
+"
+class="flex-1 py-4 rounded-full font-bold duration-300 shadow-lg">
+
+Ambil di Sekolah
+
+</button>
+
+</div>
+
+<template x-if="pickupMethod!=''">
+
+<div class="space-y-5">
+
+<div>
+
+<label class="font-semibold block mb-2">
+Nama Lengkap
+</label>
+
+<input
+x-model="customerName"
+placeholder="Masukan ama lengkap"
+class="w-full px-5 py-4 rounded-2xl border border-slate-200">
+
+</div>
+
+<div>
+
+<label
+class="font-semibold block mb-2"
+x-text="pickupMethod=='Rumah' ? 'Alamat Rumah' : 'Kelas'">
+</label>
+
+<!-- Alamat Rumah -->
+<input
+x-show="pickupMethod=='Rumah'"
+x-model="homeAddress"
+placeholder="Masukkan alamat rumah"
+class="w-full px-5 py-4 rounded-2xl border border-slate-200">
+
+<!-- Kelas -->
+<input
+x-show="pickupMethod=='Sekolah'"
+x-model="schoolClass"
+placeholder="Masukkan kelas"
+class="w-full px-5 py-4 rounded-2xl border border-slate-200">
+
+</div>
+
+<div class="bg-slate-50 rounded-2xl p-5">
+
+<p class="text-slate-500">
+Total Pembayaran
+</p>
+
+<p class="text-3xl font-black">
+
+Rp<span
+x-text="totalPrice.toLocaleString()">
+</span>
+
+</p>
+
+</div>
+
+<button
+@click="sendOrder()"
+class="w-full py-4 rounded-full bg-[#A4FFC4] font-bold">
+
+<i class="fa-brands fa-whatsapp mr-2"></i>
+Kirim Pesanan
+
+</button>
+
+</div>
+
+</template>
+
+</div>
+
+</div>
+<script>
+    /**
+     * ╔═══════════════════════════════════════════════════════════╗
+     * ║  financeChart()                                           ║
+     * ║  Alpine.js data function untuk komponen chart keuangan   ║
+     * ║  Interactive Drill-Down Bar Chart — Nova Wave            ║
+     * ╚═══════════════════════════════════════════════════════════╝
+     *
+     * CARA PAKAI:
+     *   Gunakan di HTML dengan: x-data="financeChart()"
+     *   Contoh: <div x-data="financeChart()"> ... </div>
+     *
+     * MENGGANTI DATA:
+     *   Edit array `monthlyData` di bawah. Setiap entri bulan
+     *   memiliki properti `label`, `value`, dan array `weeks`.
+     *   Nilai `value` di setiap minggu sebaiknya berjumlah = value bulan.
+     */
+    function financeChart() {
+      return {
+ 
+        // ─── STATE ──────────────────────────────────────────────────────
+        level:         'monthly',  // 'monthly' | 'weekly'
+        selectedMonth: null,       // Index bulan yang sedang di-drill-down
+        hoveredIdx:    null,       // Index batang yang sedang di-hover
+        animClass:     'nw-chart-enter', // CSS animation class pada wrapper batang
+        transitioning: false,      // Guard agar tidak klik ganda saat transisi
+ 
+        tooltip: {
+          visible: false,
+          x: 0,
+          y: 0,
+          label: '',
+          value: 0,
+          desc: ''
+        },
+ 
+        // ─── DATA MOCK (GANTI DENGAN DATA NYATA ANDA) ───────────────────
+        monthlyData: [
+          {
+            label: 'Mar 2025',
+            value: 12.4,
+            weeks: [
+              { label: 'Minggu 1', value: 2.1, desc: 'Maret, Minggu ke-1 (3–7 Mar 2025)' },
+              { label: 'Minggu 2', value: 3.8, desc: 'Maret, Minggu ke-2 (10–14 Mar 2025)' },
+              { label: 'Minggu 3', value: 4.2, desc: 'Maret, Minggu ke-3 (17–21 Mar 2025)' },
+              { label: 'Minggu 4', value: 2.3, desc: 'Maret, Minggu ke-4 (24–28 Mar 2025)' },
+            ]
+          },
+          {
+            label: 'Apr 2025',
+            value: 18.7,
+            weeks: [
+              { label: 'Minggu 1', value: 5.1, desc: 'April, Minggu ke-1 (1–4 Apr 2025)' },
+              { label: 'Minggu 2', value: 4.3, desc: 'April, Minggu ke-2 (7–11 Apr 2025)' },
+              { label: 'Minggu 3', value: 3.9, desc: 'April, Minggu ke-3 (14–18 Apr 2025)' },
+              { label: 'Minggu 4', value: 5.4, desc: 'April, Minggu ke-4 (22–25 Apr 2025)' },
+            ]
+          },
+          {
+            label: 'Mei 2025',
+            value: 9.2,
+            weeks: [
+              { label: 'Minggu 1', value: 1.8, desc: 'Mei, Minggu ke-1 (5–9 Mei 2025)' },
+              { label: 'Minggu 2', value: 2.7, desc: 'Mei, Minggu ke-2 (12–16 Mei 2025)' },
+              { label: 'Minggu 3', value: 2.4, desc: 'Mei, Minggu ke-3 (19–23 Mei 2025)' },
+              { label: 'Minggu 4', value: 2.3, desc: 'Mei, Minggu ke-4 (26–30 Mei 2025)' },
+            ]
+          },
+          {
+            label: 'Jun 2025',
+            value: 22.1,
+            weeks: [
+              { label: 'Minggu 1', value: 6.2, desc: 'Juni, Minggu ke-1 (2–6 Jun 2025)' },
+              { label: 'Minggu 2', value: 5.8, desc: 'Juni, Minggu ke-2 (9–13 Jun 2025)' },
+              { label: 'Minggu 3', value: 4.7, desc: 'Juni, Minggu ke-3 (16–20 Jun 2025)' },
+              { label: 'Minggu 4', value: 5.4, desc: 'Juni, Minggu ke-4 (23–27 Jun 2025)' },
+            ]
+          },
+          {
+            label: 'Jul 2025',
+            value: 15.8,
+            weeks: [
+              { label: 'Minggu 1', value: 3.2, desc: 'Juli, Minggu ke-1 (1–4 Jul 2025)' },
+              { label: 'Minggu 2', value: 4.1, desc: 'Juli, Minggu ke-2 (7–11 Jul 2025)' },
+              { label: 'Minggu 3', value: 4.9, desc: 'Juli, Minggu ke-3 (14–18 Jul 2025)' },
+              { label: 'Minggu 4', value: 3.6, desc: 'Juli, Minggu ke-4 (21–25 Jul 2025)' },
+            ]
+          },
+        ],
+ 
+        // ─── COMPUTED (getter reaktif Alpine.js) ─────────────────────────
+ 
+        /** Data yang aktif ditampilkan: bulanan atau mingguan */
+        get currentData() {
+          if (this.level === 'weekly' && this.selectedMonth !== null) {
+            return this.monthlyData[this.selectedMonth].weeks;
+          }
+          return this.monthlyData;
+        },
+ 
+        /** Nilai maksimum di data aktif (untuk menghitung tinggi batang) */
+        get maxValue() {
+          return Math.max(...this.currentData.map(d => d.value));
+        },
+ 
+        /** Judul chart sesuai level */
+        get chartTitle() {
+          if (this.level === 'weekly') {
+            return `Rincian Mingguan · ${this.monthlyData[this.selectedMonth].label}`;
+          }
+          return 'Pertumbuhan Saham Bulanan';
+        },
+ 
+        /** Subjudul chart sesuai level */
+        get chartSubtitle() {
+          if (this.level === 'weekly') {
+            return `4 minggu pada ${this.monthlyData[this.selectedMonth].label}`;
+          }
+          return 'Maret – Juli 2025';
+        },
+ 
+        // ─── HELPER METHODS ──────────────────────────────────────────────
+ 
+        /**
+         * Persentase tinggi batang terhadap maxValue (0–100).
+         * Dipakai untuk: tinggi batang CSS dan posisi label nilai.
+         */
+        barHeightPct(value) {
+          return (value / this.maxValue) * 100;
+        },
+ 
+        /**
+         * Menghasilkan inline style string untuk batang.
+         * Warna berubah berdasarkan rasio nilai terhadap maxValue,
+         * dan berubah ke warna hover (navy) saat idx === hoveredIdx.
+         *
+         * Hierarki warna (dari tinggi ke rendah):
+         *   ≥85%  → Gradient hijau-gelap (paling dramatis)
+         *   ≥60%  → Gradient hijau solid
+         *   ≥35%  → Gradient hijau muda
+         *   <35%  → Hijau sangat muda
+         *   hover → Navy gelap (#0F172A)
+         */
+        barStyle(value, idx) {
+          const pct   = this.barHeightPct(value);
+          const ratio = value / this.maxValue;
+          const isHov = this.hoveredIdx === idx;
+ 
+          let bg;
+          if (isHov) {
+            bg = 'linear-gradient(to top, #0F172A 0%, #1e293b 100%)';
+          } else if (ratio >= 0.85) {
+            bg = 'linear-gradient(to top, #A4FFC4 0%, #34d399 55%, #0F172A 100%)';
+          } else if (ratio >= 0.60) {
+            bg = 'linear-gradient(to top, #A4FFC4 0%, #7BE8A4 100%)';
+          } else if (ratio >= 0.35) {
+            bg = 'linear-gradient(to top, #D8FFE7 0%, #A4FFC4 100%)';
+          } else {
+            bg = 'linear-gradient(to top, #f0fdf4 0%, #D8FFE7 100%)';
+          }
+ 
+          // min-height 18px agar batang sangat kecil tetap terlihat
+          return `height: ${Math.max(pct, 5)}%; background: ${bg}; min-height: 18px;`;
+        },
+ 
+        /**
+         * Label sumbu Y.
+         * gridPct: 0 | 25 | 50 | 75 | 100 → nilai aktual dalam %.
+         */
+        yLabel(gridPct) {
+          if (gridPct === 0) return '0%';
+          const val = (gridPct / 100) * this.maxValue;
+          return '+' + val.toFixed(1) + '%';
+        },
+ 
+        // ─── INTERAKSI ───────────────────────────────────────────────────
+ 
+        /**
+         * Drill-down: klik batang bulan → tampil rincian 4 minggu.
+         * Hanya aktif di level 'monthly'.
+         * Menggunakan animasi fade-out → data ganti → fade-in.
+         */
+        drillDown(idx) {
+          if (this.transitioning || this.level !== 'monthly') return;
+          this.transitioning = true;
+          this.animClass     = 'nw-chart-exit';
+ 
+          setTimeout(() => {
+            this.level         = 'weekly';
+            this.selectedMonth = idx;
+            this.hoveredIdx    = null;
+            this.tooltip.visible = false;
+            this.animClass     = 'nw-chart-enter';
+            this.transitioning = false;
+          }, 240);
+        },
+ 
+        /**
+         * Kembali ke tampilan bulanan dari tampilan mingguan.
+         */
+        goBack() {
+          if (this.transitioning) return;
+          this.transitioning = true;
+          this.animClass     = 'nw-chart-exit';
+ 
+          setTimeout(() => {
+            this.level         = 'monthly';
+            this.selectedMonth = null;
+            this.hoveredIdx    = null;
+            this.tooltip.visible = false;
+            this.animClass     = 'nw-chart-enter';
+            this.transitioning = false;
+          }, 240);
+        },
+ 
+        /**
+         * Tampilkan tooltip mengikuti posisi kursor.
+         * Tooltip diposisikan 18px di kanan dan 90px di atas kursor.
+         * Jika kursor terlalu dekat tepi kanan, tooltip digeser ke kiri.
+         */
+        showTooltip(event, item, idx) {
+          this.hoveredIdx = idx;
+ 
+          const vpW  = window.innerWidth;
+          const ttW  = 190; // perkiraan lebar tooltip
+          let   left = event.clientX + 18;
+          if (left + ttW > vpW - 12) left = event.clientX - ttW - 12;
+ 
+          this.tooltip = {
+            visible: true,
+            x:       left,
+            y:       event.clientY - 92,
+            label:   item.label,
+            value:   item.value,
+            desc:    item.desc || ''
+          };
+        },
+ 
+        /** Sembunyikan tooltip saat kursor keluar dari batang */
+        hideTooltip() {
+          this.hoveredIdx      = null;
+          this.tooltip.visible = false;
+        },
+ 
+      }; // akhir return object financeChart
+    } // akhir function financeChart
+  </script>
+
+</body>
+</html>
